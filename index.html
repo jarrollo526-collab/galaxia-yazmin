@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños Yazmin</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }body {
+  overflow: hidden;
+  background: radial-gradient(circle at center, #2b1055, #120136, #000000);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+  max-width: 90%;
+}
+
+h1 {
+  font-size: 2.2rem;
+  color: #ffd6f6;
+  text-shadow: 0 0 20px #ff66c4;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: 1.8rem;
+  color: #ffffff;
+  margin-bottom: 25px;
+}
+
+.cats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.cat {
+  font-size: 2.2rem;
+  animation: float 4s ease-in-out infinite;
+}
+
+.cat:nth-child(even) {
+  animation-delay: 1s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: rise 5s linear forwards;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes rise {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-180px) scale(1.5);
+  }
+}
+
+.hint {
+  margin-top: 20px;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>  <div class="content">
+    <h1>Feliz cumpleaños</h1>
+    <h2>amor de mi vida ❤️ Yazmin</h2><div class="cats">
+  <div class="cat">🐱💖</div>
+  <div class="cat">🐱💕</div>
+  <div class="cat">🐱✨</div>
+  <div class="cat">🐱🌙</div>
+  <div class="cat">🐱💞</div>
+  <div class="cat">🐱🌸</div>
+  <div class="cat">🐱💘</div>
+  <div class="cat">🐱⭐</div>
+</div>
+
+<div class="hint">Toca la pantalla para crear corazones ✨</div>
+
+  </div>  <script>
+    const stars = document.getElementById('stars');
+
+    for (let i = 0; i < 180; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 3 + 's';
+      stars.appendChild(star);
+    }
+
+    document.addEventListener('click', function(e) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = e.clientX + 'px';
+      heart.style.top = e.clientY + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    });
+  </script></body>
+    </html>
